@@ -1,0 +1,193 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --primary: 221 83% 13%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221.2 83.2% 53.3%;
+    --radius: 0.625rem;
+
+    /* Sidebar */
+    --sidebar: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    /* Chart colors */
+    --chart-1: 24.6 95% 53.1%;
+    --chart-2: 173.4 73.6% 42%;
+    --chart-3: 226.6 55.1% 28.7%;
+    --chart-4: 82.7 73.8% 55.5%;
+    --chart-5: 40.6 96.1% 40.4%;
+  }
+
+  .dark {
+    --background: 224 71% 4%;
+    --foreground: 213 31% 91%;
+    --card: 224 71% 7%;
+    --card-foreground: 213 31% 91%;
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 1.2%;
+    --secondary: 222.2 47.4% 11.2%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 223 47% 11%;
+    --muted-foreground: 215.4 16.3% 56.9%;
+    --accent: 216 34% 17%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 216 34% 17%;
+    --input: 216 34% 17%;
+    --ring: 224 76% 48%;
+
+    /* Sidebar */
+    --sidebar: 224 71% 5%;
+    --sidebar-foreground: 213 31% 91%;
+    --sidebar-border: 216 34% 14%;
+    --sidebar-accent: 224 71% 9%;
+    --sidebar-accent-foreground: 213 31% 91%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: hsl(var(--border));
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: hsl(var(--muted-foreground) / 0.4);
+}
+
+/* Gradient pill animation */
+@keyframes gradient-x {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@layer utilities {
+  .gradient-pill {
+    background: linear-gradient(90deg, #6366f1, #06b6d4, #10b981);
+    background-size: 200% 200%;
+    animation: gradient-x 3s ease infinite;
+  }
+
+  .sidebar-active {
+    background: linear-gradient(90deg, rgba(99, 102, 241, 0.12), rgba(6, 182, 212, 0.12), rgba(16, 185, 129, 0.08));
+  }
+}
+
+/* Prose styles for documentation */
+@layer components {
+  .prose-doc {
+    @apply text-foreground leading-relaxed;
+  }
+
+  .prose-doc h1 {
+    @apply text-3xl font-bold tracking-tight text-foreground mb-6 mt-10 first:mt-0;
+  }
+
+  .prose-doc h2 {
+    @apply text-2xl font-semibold tracking-tight text-foreground mb-4 mt-10 pt-6 border-t border-border;
+  }
+
+  .prose-doc h3 {
+    @apply text-xl font-semibold text-foreground mb-3 mt-8;
+  }
+
+  .prose-doc h4 {
+    @apply text-lg font-medium text-foreground mb-2 mt-6;
+  }
+
+  .prose-doc p {
+    @apply text-muted-foreground mb-4 leading-7;
+  }
+
+  .prose-doc ul {
+    @apply list-disc list-outside pl-6 mb-4 space-y-2;
+  }
+
+  .prose-doc ol {
+    @apply list-decimal list-outside pl-6 mb-4 space-y-2;
+  }
+
+  .prose-doc li {
+    @apply text-muted-foreground;
+  }
+
+  .prose-doc code {
+    @apply bg-muted text-foreground px-1.5 py-0.5 rounded text-sm font-mono;
+  }
+
+  .prose-doc pre {
+    @apply bg-muted border border-border rounded-lg p-4 mb-4 overflow-x-auto;
+  }
+
+  .prose-doc pre code {
+    @apply bg-transparent p-0 text-sm;
+  }
+
+  .prose-doc blockquote {
+    border-left: 4px solid hsl(var(--primary) / 0.4);
+    @apply pl-4 italic text-muted-foreground my-4;
+  }
+
+  .prose-doc table {
+    @apply w-full border-collapse mb-6;
+  }
+
+  .prose-doc th {
+    @apply text-left p-3 font-semibold text-foreground bg-muted border-b border-border;
+  }
+
+  .prose-doc td {
+    @apply p-3 text-muted-foreground border-b border-border;
+  }
+
+  .prose-doc tr:last-child td {
+    @apply border-b-0;
+  }
+
+  .prose-doc a {
+    @apply text-blue-500 dark:text-blue-400 underline underline-offset-2 hover:text-blue-600 dark:hover:text-blue-300;
+  }
+}
