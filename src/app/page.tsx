@@ -249,7 +249,7 @@ export default function HomePage() {
               Q
             </div>
             <span className="text-sm text-muted-foreground">
-              © 2024 Quper. All rights reserved.
+              © 2026 Quper. All rights reserved.
             </span>
           </div>
           <div className="flex items-center gap-4">
