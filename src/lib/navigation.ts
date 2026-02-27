@@ -123,47 +123,47 @@ export const navigation: TabConfig[] = [
     ],
   },
   {
-    id: "mcp",
-    label: "MCP",
-    href: "/docs/mcp",
+    id: "vidura",
+    label: "Vidura",
+    href: "/docs/vidura",
     groups: [
       {
         title: "Overview",
         items: [
-          { title: "Introduction", href: "/docs/mcp" },
-          { title: "Architecture", href: "/docs/mcp/architecture" },
-          { title: "Workflow", href: "/docs/mcp/workflow" },
+          { title: "Introduction", href: "/docs/vidura" },
+          { title: "Architecture", href: "/docs/vidura/architecture" },
+          { title: "Workflow", href: "/docs/vidura/workflow" },
         ],
       },
       {
         title: "Redshift Tools",
         items: [
-          { title: "Overview", href: "/docs/mcp/redshift-tools" },
-          { title: "Query Tools", href: "/docs/mcp/redshift-tools/query-tools" },
-          { title: "Health Tools", href: "/docs/mcp/redshift-tools/health-tools" },
-          { title: "Storage Tools", href: "/docs/mcp/redshift-tools/storage-tools" },
+          { title: "Overview", href: "/docs/vidura/redshift-tools" },
+          { title: "Query Tools", href: "/docs/vidura/redshift-tools/query-tools" },
+          { title: "Health Tools", href: "/docs/vidura/redshift-tools/health-tools" },
+          { title: "Storage Tools", href: "/docs/vidura/redshift-tools/storage-tools" },
         ],
       },
       {
         title: "CID Tools",
         items: [
-          { title: "Overview", href: "/docs/mcp/cid-tools" },
-          { title: "Cost Analysis", href: "/docs/mcp/cid-tools/cost-analysis" },
-          { title: "Query Registry", href: "/docs/mcp/cid-tools/query-registry" },
+          { title: "Overview", href: "/docs/vidura/cid-tools" },
+          { title: "Cost Analysis", href: "/docs/vidura/cid-tools/cost-analysis" },
+          { title: "Query Registry", href: "/docs/vidura/cid-tools/query-registry" },
         ],
       },
       {
         title: "RAG System",
         items: [
-          { title: "Vector Store", href: "/docs/mcp/rag" },
-          { title: "Knowledge Base", href: "/docs/mcp/rag/knowledge-base" },
+          { title: "Vector Store", href: "/docs/vidura/rag" },
+          { title: "Knowledge Base", href: "/docs/vidura/rag/knowledge-base" },
         ],
       },
       {
         title: "Agent Configuration",
         items: [
-          { title: "LangChain Agent", href: "/docs/mcp/agent" },
-          { title: "System Prompt", href: "/docs/mcp/agent/system-prompt" },
+          { title: "LangChain Agent", href: "/docs/vidura/agent" },
+          { title: "System Prompt", href: "/docs/vidura/agent/system-prompt" },
         ],
       },
     ],

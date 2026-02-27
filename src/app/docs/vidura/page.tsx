@@ -4,31 +4,30 @@ import { CodeBlock } from "@/components/ui/code-block";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-export default function McpIntroPage() {
+export default function ViduraIntroPage() {
   return (
     <article className="prose-doc">
       <div className="flex items-center gap-2 mb-3">
-        <Badge variant="default">MCP</Badge>
+        <Badge variant="default">Vidura</Badge>
         <Badge variant="secondary">LangChain</Badge>
         <Badge variant="secondary">GPT-4o-mini</Badge>
         <Badge variant="secondary">FastAPI</Badge>
       </div>
 
-      <h1>Quper MCP Server</h1>
+      <h1>Vidura</h1>
 
       <p>
-        The Quper MCP (Model Context Protocol) Server is an AI-powered analytics
-        engine that combines a <strong>LangChain agent</strong>, AWS Athena cost
-        intelligence queries, Redshift performance monitoring, and a RAG
-        (Retrieval-Augmented Generation) system to deliver actionable FinOps
-        insights.
+        Vidura is Quper&apos;s AI-powered analytics engine that combines a{" "}
+        <strong>LangChain agent</strong>, AWS Athena cost intelligence queries,
+        Redshift performance monitoring, and a RAG (Retrieval-Augmented
+        Generation) system to deliver actionable FinOps insights.
       </p>
 
-      <Callout type="info" title="What is MCP?">
-        MCP (Model Context Protocol) is a pattern for giving AI models access to
-        structured tools that can query real data sources. The Quper MCP server
-        exposes 25 tools to a LangChain agent, enabling it to answer complex
-        questions by composing multiple data lookups.
+      <Callout type="info" title="What is Vidura?">
+        Vidura is the AI service layer of Quper. It exposes 25 structured tools
+        to a LangChain agent, enabling it to answer complex natural language
+        questions by composing multiple data lookups across Redshift, Athena,
+        and the RAG knowledge base.
       </Callout>
 
       <h2>Architecture Overview</h2>
@@ -127,19 +126,19 @@ export default function McpIntroPage() {
         {[
           {
             title: "Redshift Performance Tools",
-            href: "/docs/mcp/redshift-tools",
+            href: "/docs/vidura/redshift-tools",
             count: "19 tools",
             description: "Query analysis, health monitoring, storage metrics, vacuum stats, and live query tracking via Redshift system views.",
           },
           {
             title: "CID / Cost Intelligence Tools",
-            href: "/docs/mcp/cid-tools",
+            href: "/docs/vidura/cid-tools",
             count: "6 tools",
             description: "AWS cost analysis via Athena CID views including EC2, RDS, S3, Compute Optimizer, and Savings Plans.",
           },
           {
             title: "RAG Knowledge Base",
-            href: "/docs/mcp/rag",
+            href: "/docs/vidura/rag",
             count: "1 tool",
             description: "Semantic search over Redshift documentation (7.5MB of AWS guides) using Milvus vector database.",
           },

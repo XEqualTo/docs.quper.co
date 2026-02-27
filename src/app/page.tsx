@@ -38,9 +38,9 @@ const tabs = [
     badge: "FastAPI",
   },
   {
-    id: "mcp",
-    label: "MCP",
-    href: "/docs/mcp",
+    id: "vidura",
+    label: "Vidura",
+    href: "/docs/vidura",
     icon: Cpu,
     description:
       "LangChain-powered AI agent with 25 tools for AWS cost intelligence and Redshift performance analysis.",
@@ -62,39 +62,39 @@ const tabs = [
 const features = [
   {
     icon: BarChart3,
-    title: "Cost & Usage Analytics",
+    title: "FOCUS-Powered FinOps",
     description:
-      "Deep-dive cost analysis with unit economics, period comparisons, waste detection, and optimization recommendations.",
+      "Unit cost analysis, Z-score anomaly detection, Coefficient of Variation volatility classification, and period comparison — all built on the FOCUS v1.2 open standard.",
   },
   {
     icon: Database,
     title: "Redshift Health",
     description:
-      "Comprehensive cluster monitoring including query analysis, storage metrics, vacuum stats, and disk spill detection.",
+      "Cluster node detection, query spill analysis, bitmask-decoded alert events, vacuum prioritisation, and sort-key encoding metrics sourced directly from Redshift system views.",
   },
   {
     icon: Shield,
     title: "Identity & Access Management",
     description:
-      "Multi-tenant RBAC with fine-grained user, group, role, and permission management across environments.",
+      "Multi-tenant RBAC with hierarchical permission resolution: user-level overrides take precedence over group, role, and global settings.",
   },
   {
     icon: Bell,
     title: "Monitoring & Alerting",
     description:
-      "Real-time alert rules, escalation policies, notification channels, and on-call schedule management.",
+      "Rule-based alert evaluation with multi-stage escalation policies, on-call schedule resolution, and four notification channel types.",
   },
   {
     icon: Brain,
     title: "Vidura AI",
     description:
-      "AI-powered analytics chat with session management, streaming responses, and Redshift-aware context.",
+      "LangChain ReAct agent with 25 tools — queries Redshift system views and AWS Athena CID data to answer natural language FinOps questions.",
   },
   {
     icon: Zap,
     title: "QuperSync Engine",
     description:
-      "Automated APScheduler-driven data pipeline from Redshift to PostgreSQL with DDD architecture.",
+      "DDD-structured Redshift → PostgreSQL sync pipeline: Extract via redshift-connector, Transform via typed entities, Load via idempotent PostgreSQL upserts.",
   },
 ];
 
@@ -111,7 +111,7 @@ export default function HomePage() {
             {/* Pill badge */}
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-sm text-primary font-medium mb-6">
               <span className="w-1.5 h-1.5 rounded-full gradient-pill" />
-              <span>AWS Redshift Observability Platform</span>
+              <span>Cloud FinOps Intelligence · FOCUS v1.2</span>
             </div>
 
             <h1 className="text-5xl font-bold tracking-tight text-foreground mb-6 leading-tight">
@@ -122,9 +122,12 @@ export default function HomePage() {
               </span>
             </h1>
             <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
-              Comprehensive technical documentation for the Quper platform —
-              including cost intelligence, Redshift health monitoring, AI-powered
-              analytics, and the QuperSync data engine.
+              Quper is a FinOps intelligence product built on the{" "}
+              <strong className="text-foreground">FOCUS v1.2 data model</strong>{" "}
+              — the open specification for cloud cost and usage data. It delivers
+              unit cost analytics, anomaly detection, optimization indicators,
+              and Redshift health monitoring through a multi-layer data pipeline
+              from raw FOCUS data to actionable insights.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link

@@ -137,7 +137,7 @@ export default function RedshiftToolsPage() {
   return (
     <article className="prose-doc">
       <div className="flex items-center gap-2 mb-3">
-        <Badge variant="default">MCP</Badge>
+        <Badge variant="default">Vidura</Badge>
         <Badge variant="secondary">Redshift Tools</Badge>
         <Badge variant="secondary">19 Tools</Badge>
       </div>
@@ -145,7 +145,7 @@ export default function RedshiftToolsPage() {
       <h1>Redshift Performance Tools</h1>
 
       <p>
-        The MCP server exposes 19 specialized tools for querying Amazon Redshift
+        Vidura exposes 19 specialized tools for querying Amazon Redshift
         system tables and views. These tools are called by the LangChain agent
         to gather performance data, storage metrics, and query analysis.
       </p>

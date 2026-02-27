@@ -1,6 +1,7 @@
 import { Badge } from "@/components/ui/badge";
 import { Callout } from "@/components/ui/callout";
 import { CodeBlock } from "@/components/ui/code-block";
+import Link from "next/link";
 
 export default function CostAndUsagePage() {
   return (
@@ -8,20 +9,27 @@ export default function CostAndUsagePage() {
       <div className="flex items-center gap-2 mb-3">
         <Badge variant="default">Web</Badge>
         <Badge variant="secondary">FinOps</Badge>
+        <Badge variant="secondary">FOCUS v1.2</Badge>
       </div>
 
       <h1>Cost & Usage Analytics</h1>
 
       <p>
-        The Cost & Usage Analytics module provides financial intelligence for
-        Amazon Redshift workloads. It visualizes compute costs, tracks usage
-        trends, compares periods, and surfaces optimization opportunities through
-        a set of interconnected dashboards.
+        The Cost &amp; Usage module is Quper&apos;s core FinOps intelligence
+        layer. It is powered by the{" "}
+        <strong>FOCUS v1.2 (FinOps Open Cost and Usage Specification)</strong>{" "}
+        data model and surfaces seven distinct analytical capabilities — from
+        unit economics to statistical anomaly detection — through a set of
+        interconnected dashboards.
       </p>
 
-      <p>
-        Route prefix: <code>/cost-and-usage</code>
-      </p>
+      <Callout type="info" title="Data foundation">
+        Every chart and table in this module reads from the Gold fact table
+        (<code>qup_fact_cost_usage_daily</code>), which is pre-aggregated daily
+        from the raw FOCUS silver table. This means all views reflect
+        amortized effective cost by default, with list cost and billed cost
+        available as alternative cost bases.
+      </Callout>
 
       <h2>Module Structure</h2>
 
@@ -29,265 +37,251 @@ export default function CostAndUsagePage() {
         filename="Route Tree"
         language="text"
         code={`/cost-and-usage
-├── /                          → Overview dashboard
-└── /unit-cost                 → Unit Cost Analysis
-    ├── /cost-summary          → Cost breakdown by metrics
-    ├── /cost-trends           → Time-series cost analysis
-    └── /period-compare        → Cross-period comparison
-└── /optimization
-    ├── /indicators            → Cost optimization indicators
-    ├── /advanced-mode         → Deep optimization analysis
-    ├── /stability             → Performance stability metrics
-    ├── /waste-detection       → Identify cost waste patterns
-    └── /thresholds-config     → Configure alert thresholds`}
+├── /                         → Overview — KPI cards + spend trend
+├── /unit-cost
+│   ├── /summary              → Unit cost + efficiency by dimension
+│   └── /timeseries           → Daily unit cost trend with lag growth
+├── /period-compare           → Side-by-side window comparison
+├── /optimization
+│   ├── /indicators           → Idle, overprovision, concentration
+│   ├── /baseline             → Z-score anomaly detection
+│   ├── /stability            → Volatility (CV) classification
+│   └── /advanced             → Idle days, zero-query, off-hours, underutil
+└── /config                   → Threshold configuration panel`}
       />
 
       <h2>Overview Dashboard</h2>
 
       <p>
-        The landing page aggregates key cost metrics across all Redshift clusters
-        associated with the tenant. It displays:
+        The landing page aggregates the gold table into four KPI cards and a
+        30-day spend sparkline:
       </p>
 
       <ul>
         <li>
-          <strong>Total monthly spend</strong> — Aggregated Redshift compute
-          cost for the current billing period
+          <strong>Total effective cost</strong> — SUM(effective_cost) for the
+          current billing period, displayed with period-over-period delta
         </li>
         <li>
-          <strong>Period-over-period delta</strong> — Percentage and absolute
-          change vs. the prior period
+          <strong>List cost savings</strong> — 1 − (effective_cost ÷ list_cost),
+          showing the aggregate discount rate vs. public pricing
         </li>
         <li>
-          <strong>Top cost drivers</strong> — Services and query groups
-          consuming the most compute
+          <strong>Idle spend</strong> — SUM(idle_cost) and its percentage of
+          total effective cost
         </li>
         <li>
-          <strong>Trend sparklines</strong> — 30-day cost trajectory using
-          Recharts AreaChart
+          <strong>Tag coverage</strong> — 1 − (required_tag_missing_flag rows ÷
+          total rows), a FOCUS-derived tag governance signal
         </li>
       </ul>
 
       <h2>Unit Cost Analysis</h2>
 
-      <h3>Cost Summary</h3>
+      <h3>Summary View</h3>
 
       <p>
-        Breaks down costs by multiple dimensions simultaneously, enabling
-        cross-analysis of what drives Redshift spend:
+        Computes unit cost and efficiency for any grouping dimension over two
+        configurable time windows. The result is a ranked table showing each
+        group with its current and previous unit cost, growth percentages, and
+        an efficiency ratio.
+      </p>
+
+      <p>
+        The <strong>efficiency ratio</strong> answers: is cost growing
+        proportionally to usage, faster, or slower? A ratio above 1.0 means cost
+        grew faster than usage (spending more per unit); below 1.0 means usage
+        grew faster (better economies of scale). The value is clamped to ±10 to
+        suppress extreme readings from near-zero denominators.
+      </p>
+
+      <p>
+        Grouping dimensions available:{" "}
+        <code>service</code>, <code>region</code>, <code>resource</code>,{" "}
+        <code>billing_account</code>, <code>workload</code>,{" "}
+        <code>cost_type</code>, or any <code>tag:&lt;key&gt;</code> value. All
+        are direct FOCUS v1.2 columns or derived from them.
+      </p>
+
+      <h3>Time-Series View</h3>
+
+      <p>
+        Renders daily unit cost as a line chart using Recharts, with a secondary
+        line for the day-over-day growth rate. Data is computed using a SQL LAG
+        window function partitioned by group key — a single query pass produces
+        all daily deltas without self-joins.
+      </p>
+
+      <h2>Period Comparison</h2>
+
+      <p>
+        Side-by-side bar chart comparing two time windows of equal length. Two
+        modes are supported:
       </p>
 
       <ul>
         <li>
-          <strong>By Query Group</strong> — Identify high-cost workloads by
-          application or team
+          <strong>Previous period</strong> — The N days immediately before the
+          current window. Best for detecting week-over-week or sprint-over-sprint
+          drift.
         </li>
         <li>
-          <strong>By Node Type</strong> — RA3, DC2, DS2 cost comparison
-        </li>
-        <li>
-          <strong>By Purchase Option</strong> — On-demand vs. Reserved Instance
-          economics
-        </li>
-        <li>
-          <strong>By Account</strong> — Multi-account cost attribution for
-          enterprises
+          <strong>Month-to-date (MTD)</strong> — The same calendar day span in
+          the prior month. Best for budget-cycle comparisons.
         </li>
       </ul>
 
-      <h3>Cost Trends</h3>
-
       <p>
-        Time-series visualization of cost trajectories using Recharts LineChart
-        and AreaChart components. Supports:
+        The comparison uses a FULL OUTER JOIN so resources present in only one
+        period are still surfaced — newly provisioned workloads appear with a
+        100 % increase; decommissioned ones appear with a 100 % decrease. The
+        chart uses Recharts BarChart with negative values to show deltas inline.
       </p>
 
-      <ul>
-        <li>
-          <strong>Daily granularity</strong> — Identify day-of-week cost
-          patterns
-        </li>
-        <li>
-          <strong>Weekly/monthly aggregation</strong> — Smooth out noise for
-          strategic decisions
-        </li>
-        <li>
-          <strong>Multi-metric overlay</strong> — Compare compute, storage, and
-          data transfer costs on a single chart
-        </li>
-        <li>
-          <strong>Forecasting indicator</strong> — Projected month-end cost
-          based on current run rate
-        </li>
-      </ul>
+      <h2>Optimization Indicators</h2>
 
-      <h3>Period Compare</h3>
+      <h3>Indicators Dashboard</h3>
 
       <p>
-        Side-by-side comparison of two custom time ranges using Recharts
-        BarChart with negative values. This view helps identify:
-      </p>
-
-      <ul>
-        <li>Seasonal cost variation</li>
-        <li>Impact of schema changes or new workloads</li>
-        <li>Savings from optimization initiatives</li>
-      </ul>
-
-      <h2>Optimization</h2>
-
-      <h3>Indicators</h3>
-
-      <p>
-        A dashboard of pre-computed optimization signals. Each indicator shows
-        the current value, target threshold, and recommended action:
+        Three optimization signals displayed as gauge cards, each with a current
+        value, a configurable threshold, and a status badge:
       </p>
 
       <div className="not-prose overflow-x-auto my-4">
         <table className="w-full border-collapse text-sm">
           <thead>
             <tr className="bg-muted">
-              <th className="text-left p-3 font-semibold border-b border-border">
-                Indicator
-              </th>
-              <th className="text-left p-3 font-semibold border-b border-border">
-                What it measures
-              </th>
-              <th className="text-left p-3 font-semibold border-b border-border">
-                Threshold
-              </th>
+              <th className="text-left p-3 font-semibold border-b border-border">Indicator</th>
+              <th className="text-left p-3 font-semibold border-b border-border">What it measures</th>
+              <th className="text-left p-3 font-semibold border-b border-border">Default threshold</th>
             </tr>
           </thead>
           <tbody>
             {[
               [
-                "Disk Spill Rate",
-                "% of queries spilling to disk",
-                "< 5%",
-              ],
-              ["Unsorted Row %", "Rows not in sort key order", "< 5%"],
-              [
-                "Vacuum Lag",
-                "Days since last vacuum on large tables",
-                "< 7 days",
+                "Idle Spend %",
+                "SUM(idle_cost) ÷ SUM(effective_cost) × 100, where idle_cost is pre-flagged in the gold table by the enrichment job",
+                "Alert when > 5 %",
               ],
               [
-                "Avg Queue Time",
-                "Mean WLM queue wait time",
-                "< 30 seconds",
+                "Overprovisioning",
+                "Resources where avg_cpu < 20 %, avg_queue_time < 5 s, AND avg_latency_p95 < 100 ms simultaneously",
+                "All three conditions must hold",
               ],
               [
-                "Stats Staleness",
-                "Tables with outdated statistics",
-                "0 tables",
+                "Usage Concentration",
+                "Top-3 groups' share of total usage_quantity. High concentration = single-team risk",
+                "Flag when top-3 > 80 %",
               ],
-            ].map(([ind, desc, thresh]) => (
-              <tr key={ind} className="border-b border-border">
-                <td className="p-3 font-medium text-foreground">{ind}</td>
-                <td className="p-3 text-muted-foreground">{desc}</td>
-                <td className="p-3 font-mono text-xs text-primary">
-                  {thresh}
-                </td>
+            ].map(([indicator, desc, threshold]) => (
+              <tr key={indicator} className="border-b border-border">
+                <td className="p-3 font-medium text-foreground">{indicator}</td>
+                <td className="p-3 text-sm text-muted-foreground">{desc}</td>
+                <td className="p-3 text-xs font-mono text-primary">{threshold}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
 
-      <h3>Advanced Mode</h3>
+      <h3>Baseline Anomaly Detection</h3>
 
       <p>
-        A deep-dive analysis interface for experienced Redshift administrators.
-        It surfaces:
+        A line chart overlaying daily spend against a 14-day rolling baseline
+        band (mean ± 1 standard deviation). Days where the Z-score exceeds the
+        configured threshold are highlighted with a red point marker.
+      </p>
+
+      <p>
+        The baseline window spans <strong>D-16 to D-3</strong> — the 14 days
+        ending two days before the current day. This prevents today&apos;s spike
+        from influencing its own reference. A minimum of 7 data points are
+        required before any anomaly flag is shown.
+      </p>
+
+      <h3>Stability (Volatility) View</h3>
+
+      <p>
+        Each resource or service group is classified into one of four stability
+        buckets based on the 14-day rolling Coefficient of Variation (CV =
+        stddev ÷ mean) of daily spend. The view renders a scatter plot of CV vs.
+        cost magnitude, allowing teams to identify high-cost, high-volatility
+        workloads as the primary commitment candidates.
+      </p>
+
+      <div className="not-prose overflow-x-auto my-4">
+        <table className="w-full border-collapse text-sm">
+          <thead>
+            <tr className="bg-muted">
+              <th className="text-left p-3 font-semibold border-b border-border">Stability</th>
+              <th className="text-left p-3 font-semibold border-b border-border">CV</th>
+              <th className="text-left p-3 font-semibold border-b border-border">Commitment recommendation</th>
+            </tr>
+          </thead>
+          <tbody>
+            {[
+              ["Stable", "< 0.15", "3-year Reserved Instance or Savings Plan"],
+              ["Moderate", "0.15 – 0.40", "1-year commitment with flex"],
+              ["Volatile", "0.40 – 0.75", "On-demand or Compute Savings Plan"],
+              ["Highly Volatile", "≥ 0.75", "No commitment — investigate scheduling"],
+            ].map(([label, cv, rec]) => (
+              <tr key={label} className="border-b border-border">
+                <td className="p-3 font-medium text-foreground">{label}</td>
+                <td className="p-3 font-mono text-xs text-primary">{cv}</td>
+                <td className="p-3 text-sm text-muted-foreground">{rec}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Advanced Optimization</h3>
+
+      <p>
+        Four deeper waste-detection views, each addressing a pattern that the
+        summary indicators cannot capture alone:
       </p>
 
       <ul>
         <li>
-          <strong>Sort key effectiveness</strong> — Percentage of queries
-          benefiting from sort key scans
+          <strong>Idle Days</strong> — Calendar heatmap of days where
+          <code>idle_flag = TRUE</code> per resource, plus total idle_cost
+          attributable to those days
         </li>
         <li>
-          <strong>Distribution style analysis</strong> — Tables using suboptimal
-          distribution styles (ALL vs. KEY vs. EVEN)
+          <strong>Zero-Query Days</strong> — Redshift-specific: days where
+          compute cost was charged but no queries were executed (query_count = 0
+          in the gold table)
         </li>
         <li>
-          <strong>Encoding recommendations</strong> — Column compression
-          opportunities with estimated storage savings
+          <strong>Off-Hours Spend</strong> — Donut chart of cost incurred
+          outside business hours, computed from the silver table&apos;s
+          hourly charge_period_start. Business hours are configurable per
+          tenant (default 09:00 – 18:00 UTC)
         </li>
         <li>
-          <strong>Query rewrite suggestions</strong> — Common anti-patterns
-          detected in query history
+          <strong>Underutilised Clusters</strong> — Table of resources where
+          measured CPU was above zero but below 30 % (default threshold),
+          distinguishing under-use from true idle
         </li>
       </ul>
 
-      <h3>Stability</h3>
+      <h2>Threshold Configuration</h2>
 
       <p>
-        Tracks performance stability metrics over time to detect regressions.
-        Uses statistical analysis to flag:
+        The <code>/config</code> route renders a form backed by the{" "}
+        <code>qup_config_idle_thresholds</code> table. All nine threshold values
+        — idle CPU, idle query count, overprovisioning CPU/queue/latency,
+        concentration top-N, business hours start/end, and underutilisation CPU
+        — can be updated at runtime. Changes propagate to all subsequent queries
+        without a service restart.
       </p>
 
-      <ul>
-        <li>
-          Standard deviation in query execution time (high variance = unstable)
-        </li>
-        <li>P95/P99 latency trends vs. moving averages</li>
-        <li>Cluster slot utilization patterns</li>
-      </ul>
-
-      <h3>Waste Detection</h3>
-
-      <p>
-        Identifies cost waste across multiple categories:
-      </p>
-
-      <ul>
-        <li>
-          <strong>Idle clusters</strong> — Clusters with &lt;10% CPU
-          utilization during business hours
-        </li>
-        <li>
-          <strong>Orphaned snapshots</strong> — Manual snapshots older than 90
-          days with no restore history
-        </li>
-        <li>
-          <strong>Over-provisioned node types</strong> — Clusters where DC2
-          nodes could be replaced with RA3 for lower cost
-        </li>
-        <li>
-          <strong>Underutilized Reserved Instances</strong> — RIs with &lt;50%
-          utilization in the trailing 30 days
-        </li>
-      </ul>
-
-      <h3>Thresholds Config</h3>
-
-      <p>
-        A configuration panel for customizing alert thresholds used by the
-        Indicators view and the Monitoring module. Changes are persisted to the
-        backend via the{" "}
-        <code>PATCH /api/monitoring/thresholds</code> endpoint.
-      </p>
-
-      <Callout type="note" title="Data Source">
-        Cost data is sourced from the AWS Cost and Usage Report (CUR) via Amazon
-        Athena queries executed by the MCP server. The web frontend calls the
-        Quper API, which proxies Athena results.
+      <Callout type="note" title="API Reference">
+        The full mathematical specification for each formula, the exact SQL
+        window function patterns, and the FOCUS column mapping are documented
+        in the <Link href="/docs/api/finops">FinOps API reference</Link>.
       </Callout>
-
-      <h2>Key Components</h2>
-
-      <CodeBlock
-        filename="Component Tree (Cost Module)"
-        language="text"
-        code={`CostAndUsagePage
-├── CostOverviewCard         — Summary KPI cards
-├── CostTrendChart           — Recharts AreaChart wrapper
-├── PeriodCompareChart       — Recharts BarChart (negative values)
-├── OptimizationIndicators   — Indicator grid with status badges
-├── WasteDetectionTable      — DataTable with sortable columns
-└── ThresholdsConfigForm     — Form with range sliders`}
-      />
     </article>
   );
 }

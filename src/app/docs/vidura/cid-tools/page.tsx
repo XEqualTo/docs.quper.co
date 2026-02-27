@@ -6,7 +6,7 @@ export default function CidToolsPage() {
   return (
     <article className="prose-doc">
       <div className="flex items-center gap-2 mb-3">
-        <Badge variant="default">MCP</Badge>
+        <Badge variant="default">Vidura</Badge>
         <Badge variant="secondary">CID Tools</Badge>
         <Badge variant="secondary">Athena</Badge>
         <Badge variant="secondary">AWS Cost</Badge>

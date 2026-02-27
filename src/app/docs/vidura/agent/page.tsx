@@ -6,7 +6,7 @@ export default function AgentPage() {
   return (
     <article className="prose-doc">
       <div className="flex items-center gap-2 mb-3">
-        <Badge variant="default">MCP</Badge>
+        <Badge variant="default">Vidura</Badge>
         <Badge variant="secondary">LangChain Agent</Badge>
         <Badge variant="secondary">GPT-4o-mini</Badge>
       </div>
@@ -14,7 +14,7 @@ export default function AgentPage() {
       <h1>LangChain Agent Configuration</h1>
 
       <p>
-        The Quper MCP server uses a <strong>LangChain ReAct agent</strong>{" "}
+        Vidura uses a <strong>LangChain ReAct agent</strong>{" "}
         (Reasoning + Acting) configured with GPT-4o-mini as the reasoning model
         and 25 tools for data retrieval. The agent iteratively reasons about
         user queries, selects tools, executes them, and synthesizes responses.

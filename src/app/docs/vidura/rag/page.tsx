@@ -6,7 +6,7 @@ export default function RagPage() {
   return (
     <article className="prose-doc">
       <div className="flex items-center gap-2 mb-3">
-        <Badge variant="default">MCP</Badge>
+        <Badge variant="default">Vidura</Badge>
         <Badge variant="secondary">RAG</Badge>
         <Badge variant="secondary">Milvus</Badge>
         <Badge variant="secondary">Vector Search</Badge>

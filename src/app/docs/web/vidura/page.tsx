@@ -17,7 +17,7 @@ export default function ViduraPage() {
         Vidura is an AI-powered analytics chat interface embedded in the Quper
         dashboard. It allows users to ask natural language questions about their
         Redshift clusters, AWS costs, and optimization opportunities, receiving
-        structured markdown responses powered by the MCP server&apos;s LangChain
+        structured markdown responses powered by the Vidura service&apos;s LangChain
         agent.
       </p>
 
@@ -32,7 +32,7 @@ export default function ViduraPage() {
         language="text"
         code={`User (browser)
   → POST /api/vidura (Next.js route handler)
-  → MCP Server POST /ask
+  → Vidura Service POST /ask
   → LangChain Agent (GPT-4o-mini)
     → Tool selection & execution
     → Redshift queries / Athena queries / RAG lookup
@@ -59,7 +59,7 @@ export default function ViduraPage() {
         </li>
         <li>
           <strong>Streaming indicator</strong> — Loading state shown while the
-          MCP agent processes the query
+          Vidura agent processes the query
         </li>
         <li>
           <strong>Ask Vidura Sheet</strong> — A slide-in drawer component (
@@ -97,20 +97,20 @@ type ViduraMessage = {
 
       <p>
         The Next.js API route at <code>/api/vidura</code> acts as a proxy to the
-        MCP server. It:
+        Vidura service. It:
       </p>
 
       <ol>
         <li>Validates the authenticated session token from cookies</li>
         <li>Extracts the tenant context (environment ID, schema)</li>
-        <li>Forwards the prompt to the MCP <code>/ask</code> endpoint</li>
+        <li>Forwards the prompt to the Vidura <code>/ask</code> endpoint</li>
         <li>Returns the response to the client</li>
       </ol>
 
       <Callout type="info" title="Authentication">
         All Vidura requests require an authenticated session. The JWT token is
         read from the cookie set during login and validated by Auth0 before
-        proxying to the MCP server.
+        proxying to the Vidura service.
       </Callout>
 
       <h2>Example Queries</h2>

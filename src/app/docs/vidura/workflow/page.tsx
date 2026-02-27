@@ -2,21 +2,20 @@ import { Badge } from "@/components/ui/badge";
 import { Callout } from "@/components/ui/callout";
 import { CodeBlock } from "@/components/ui/code-block";
 
-export default function McpWorkflowPage() {
+export default function ViduraWorkflowPage() {
   return (
     <article className="prose-doc">
       <div className="flex items-center gap-2 mb-3">
-        <Badge variant="default">MCP</Badge>
+        <Badge variant="default">Vidura</Badge>
         <Badge variant="secondary">Workflow</Badge>
         <Badge variant="secondary">LangChain</Badge>
       </div>
 
-      <h1>MCP Workflow</h1>
+      <h1>Vidura Workflow</h1>
 
       <p>
         This page describes the complete request lifecycle for a query submitted
-        to the Quper MCP server — from user input to structured analytics
-        response.
+        to Vidura — from user input to structured analytics response.
       </p>
 
       <h2>Step-by-Step Flow</h2>
