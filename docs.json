@@ -1,0 +1,112 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "Quper",
+  "colors": {
+    "primary": "#4A60AB",
+    "light": "#7B8DC9",
+    "dark": "#38497F"
+  },
+  "favicon": "/favicon.ico",
+  "logo": {
+    "light": "/images/logo_light.png",
+    "dark": "/images/logo_dark.png"
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "README",
+              "get-started-with-quper/introduction",
+              "get-started-with-quper/quickstart",
+              "get-started-with-quper/onboarding"
+            ]
+          },
+          {
+            "group": "Integrations",
+            "pages": [
+              "integrations/integrations",
+              {
+                "group": "Cloud Providers",
+                "pages": [
+                  "integrations/cloud-providers/README",
+                  "integrations/cloud-providers/aws",
+                  "integrations/cloud-providers/gcp",
+                  "integrations/cloud-providers/azure"
+                ]
+              },
+              {
+                "group": "Data Warehouses & Platforms",
+                "pages": [
+                  "integrations/data-warehouses-and-platforms/README",
+                  "integrations/data-warehouses-and-platforms/snowflake",
+                  "integrations/data-warehouses-and-platforms/databricks",
+                  "integrations/data-warehouses-and-platforms/bigquery"
+                ]
+              }
+            ]
+          },
+          {
+            "group": "User Guide",
+            "pages": [
+              {
+                "group": "Observe",
+                "pages": [
+                  "user-guide/observe/README",
+                  "user-guide/observe/spend-overview"
+                ]
+              },
+              {
+                "group": "Detect",
+                "pages": [
+                  "user-guide/detect/README",
+                  "user-guide/detect/anomalies"
+                ]
+              },
+              {
+                "group": "Decide",
+                "pages": [
+                  "user-guide/decide/README",
+                  "user-guide/decide/action-intelligence"
+                ]
+              },
+              {
+                "group": "Govern",
+                "pages": [
+                  "user-guide/govern/README",
+                  "user-guide/govern/cost-governance"
+                ]
+              }
+            ]
+          },
+          {
+            "group": "Vidura AI",
+            "pages": [
+              "vidura-ai/vidura-ai"
+            ]
+          },
+          {
+            "group": "Settings",
+            "pages": [
+              "settings/account",
+              "settings/rbac",
+              "settings/alerts"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "Support",
+        "href": "mailto:support@quper.co"
+      }
+    ]
+  }
+}

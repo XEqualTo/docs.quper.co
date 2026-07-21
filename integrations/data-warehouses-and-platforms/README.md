@@ -1,2 +1,0 @@
-# Data Warehouses & Platforms
-
